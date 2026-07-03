@@ -17,10 +17,13 @@ import { mkdirSync } from 'fs';
 import { diskStorage } from 'multer';
 import { extname, join } from 'path';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { Roles } from '../shared/decorators/roles.decorator';
 import { RolesGuard } from '../shared/guards/roles.guard';
 import { RequestWithUser } from '../shared/interfaces/request-with-user.interface';
+import { UserRole } from '../users/schemas/user.schema';
 import { ClaimsService } from './claims.service';
 import { CreateClaimDto } from './dto/create-claim.dto';
+import { VerifyClaimDto } from './dto/verify-claim.dto';
 
 @ApiTags('Claims')
 @ApiBearerAuth()
@@ -79,5 +82,12 @@ export class ClaimsController {
   @ApiOperation({ summary: 'Get claim details' })
   findOne(@Param('id') id: string, @Req() req: RequestWithUser) {
     return this.claimsService.findOne(id, req.user);
+  }
+
+  @Post(':id/verify')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Verify a claim with external vessel and weather checks (admin only)' })
+  verify(@Param('id') id: string, @Req() req: RequestWithUser, @Body() dto: VerifyClaimDto) {
+    return this.claimsService.verifyClaim(id, req.user, dto);
   }
 }

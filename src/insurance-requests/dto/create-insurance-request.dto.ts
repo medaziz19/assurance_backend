@@ -4,6 +4,8 @@ import {
   IsDateString,
   IsEnum,
   IsNumber,
+  Max,
+  Min,
   IsOptional,
   IsPositive,
   IsString
@@ -21,6 +23,18 @@ export class CreateInsuranceRequestDto {
   @IsNumber()
   @IsPositive()
   cargoValue: number;
+
+  @ApiPropertyOptional({ example: 'Electronics' })
+  @IsOptional()
+  @IsString()
+  productCategory?: string;
+
+  @ApiPropertyOptional({ example: 3.5, description: 'Cargo weight in metric tons' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @IsPositive()
+  weightMt?: number;
 
   @ApiProperty({ example: 'Tunis Port' })
   @IsString()
@@ -77,4 +91,12 @@ export class CreateInsuranceRequestDto {
   @Type(() => Boolean)
   @IsBoolean()
   temperatureControlled?: boolean;
+
+  @ApiPropertyOptional({ example: 0.82, minimum: 0, maximum: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  carrierReliabilityScore?: number;
 }

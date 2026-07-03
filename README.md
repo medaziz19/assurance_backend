@@ -37,6 +37,9 @@ NestJS backend for cargo insurance workflows with JWT authentication, role-based
 - JWT_EXPIRES_IN
 - AI_SERVICE_URL
 - CORS_ORIGIN
+- DATADOCKED_BASE_URL
+- DATADOCKED_API_KEY
+- DATADOCKED_TIMEOUT_MS
 
 ## Flutter (star_client) Integration
 
@@ -77,3 +80,7 @@ Notes:
   - POST /api/admin/validate/:requestId
   - GET /api/admin/analytics
   - GET /api/admin/forecast
+- Claims
+  - GET /api/claims
+  - GET /api/claims/:id
+  - POST /api/claims/:id/verify (admin)

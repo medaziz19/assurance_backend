@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   Req,
   UseGuards
 } from '@nestjs/common';
@@ -32,8 +33,19 @@ export class InsuranceRequestsController {
 
   @Get()
   @ApiOperation({ summary: 'List insurance requests for user or all for admin' })
-  async findAll(@Req() req: RequestWithUser) {
-    return this.insuranceRequestsService.findAll(req.user);
+  async findAll(
+    @Req() req: RequestWithUser,
+    @Query('status') status?: string,
+    @Query('transportType') transportType?: string,
+    @Query('fromDate') fromDate?: string,
+    @Query('toDate') toDate?: string
+  ) {
+    return this.insuranceRequestsService.findAll(req.user, {
+      status,
+      transportType,
+      fromDate,
+      toDate
+    });
   }
 
   @Get(':id')

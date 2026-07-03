@@ -28,6 +28,12 @@ export class InsuranceRequest {
   @Prop({ required: true, type: Number })
   cargoValue: number;
 
+  @Prop({ type: String })
+  productCategory?: string;
+
+  @Prop({ type: Number })
+  weightMt?: number;
+
   @Prop({ required: true })
   origin: string;
 
@@ -60,6 +66,9 @@ export class InsuranceRequest {
 
   @Prop({ default: false })
   temperatureControlled: boolean;
+
+  @Prop({ type: Number })
+  carrierReliabilityScore?: number;
 
   @Prop({ type: String, enum: RequestStatus, default: RequestStatus.PENDING })
   status: RequestStatus;

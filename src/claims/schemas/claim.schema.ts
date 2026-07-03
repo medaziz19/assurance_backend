@@ -9,6 +9,23 @@ export enum ClaimStatus {
   REJECTED = 'rejected'
 }
 
+export enum ClaimVerificationVerdict {
+  VERIFIED = 'verified',
+  NEEDS_REVIEW = 'needs_review',
+  SUSPICIOUS = 'suspicious'
+}
+
+export interface ClaimVerification {
+  request: Record<string, unknown>;
+  evidence: Record<string, unknown>;
+  inconsistencies: string[];
+  fraudScore: number;
+  verdict: ClaimVerificationVerdict;
+  provider: string;
+  verifiedBy: string;
+  verifiedAt: Date;
+}
+
 @Schema({ timestamps: true })
 export class Claim {
   @Prop({ type: Types.ObjectId, ref: 'User', required: true })
@@ -40,6 +57,9 @@ export class Claim {
 
   @Prop()
   commentaire?: string;
+
+  @Prop({ type: Object })
+  verification?: ClaimVerification;
 
   createdAt?: Date;
   updatedAt?: Date;
